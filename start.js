@@ -5,7 +5,7 @@ import { loadAgentConfig } from './src/mind/config.js'
 import { initMemory, loadMemory, periodicSave } from './src/mind/memory.js'
 import { initSocial, savePlayers } from './src/mind/social.js'
 import { initLocations, getHome, saveLocations } from './src/mind/locations.js'
-import { initMind, isSkillRunning } from './src/mind/index.js'
+import { initConsciousness, isSkillRunning } from './src/mind/consciousness.js'
 import { initModes } from './src/body/modes.js'
 import { initBuild } from './src/body/skills/build.js'
 import { initChestMemory } from './src/body/skills/chest.js'
@@ -68,9 +68,9 @@ async function main() {
     console.log('[minimine] home loaded:', home.x, home.y, home.z)
   }
 
-  // 5. Init mind loop with config (SOUL, memory, social, locations flow through think())
-  await initMind(bot, config)
-  console.log('[minimine] mind initialized -- agent is live')
+  // 5. Init consciousness stream with config (SOUL, memory, social, locations auto-injected every tick)
+  initConsciousness(bot, config)
+  console.log('[minimine] consciousness stream initialized -- agent is live')
 
   // 5.5. Init background brain — secondary LLM for planning/reflection (Phase 15)
   initBackgroundBrain(bot, config)
